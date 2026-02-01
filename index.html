@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>洗い場のコツ</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.7;
+        }
+        .header {
+            background: white;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            font-size: 1.2rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+        }
+        .header h1::before {
+            content: "";
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            background: #e53935;
+            margin-right: 10px;
+        }
+        .header .tag {
+            font-size: 0.8rem;
+            color: #666;
+            margin-left: 15px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .purpose-box {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .purpose-box h3 {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .purpose-box h3::before {
+            content: "ℹ";
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            background: #e3f2fd;
+            border-radius: 50%;
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+        .purpose-box p {
+            color: #555;
+            margin-left: 38px;
+        }
+        .level-section {
+            margin-bottom: 30px;
+        }
+        .level-badge {
+            display: inline-block;
+            background: #1976d2;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .level-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .accordion-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+        .accordion-header {
+            padding: 18px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .accordion-header:hover {
+            background: #f5f5f5;
+        }
+        .accordion-header::after {
+            content: "▼";
+            font-size: 0.7rem;
+            color: #999;
+            transition: transform 0.3s;
+        }
+        .accordion-item.open .accordion-header::after {
+            transform: rotate(180deg);
+        }
+        .accordion-content {
+            display: none;
+            padding: 0 20px 20px;
+            color: #555;
+        }
+        .accordion-item.open .accordion-content {
+            display: block;
+        }
+        .accordion-content p {
+            margin-bottom: 12px;
+        }
+        .accordion-content .reason {
+            background: #fff3e0;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .accordion-content .reason strong {
+            color: #e65100;
+        }
+        .accordion-content .warning {
+            background: #ffebee;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            color: #c62828;
+            font-weight: 500;
+        }
+        .accordion-content .tip {
+            background: #e8f5e9;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        .accordion-content .tip strong {
+            color: #2e7d32;
+        }
+        .checklist-section {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        .checklist-section h2 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .checklist-section .subtitle {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+        .progress-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            background: linear-gradient(90deg, #4caf50, #8bc34a);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s;
+            border-radius: 10px;
+        }
+        .progress-text {
+            text-align: right;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: #fafafa;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        .checklist-item label {
+            cursor: pointer;
+            flex: 1;
+        }
+        .checklist-item.checked {
+            background: #e8f5e9;
+        }
+        .checklist-item.checked label {
+            text-decoration: line-through;
+            color: #888;
+        }
+        .store-link {
+            background: #f5f5f5;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 25px;
+            text-align: center;
+        }
+        .store-link h3 {
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .store-link p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .store-link a {
+            display: inline-block;
+            background: #1976d2;
+            color: white;
+            padding: 10px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .store-link a:hover {
+            background: #1565c0;
+        }
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+            .header h1 {
+                font-size: 1rem;
+            }
+            .level-title {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>洗い場のコツ<span class="tag">全店舗共通</span></h1>
+    </div>
+
+    <div class="container">
+        <div class="purpose-box">
+            <h3>目的</h3>
+            <p>洗い物のコツを掴んで洗い残しを無くすこと。<br>スピードアップして、皆んなの負担を減らすこと。</p>
+        </div>
+
+        <div class="level-section">
+            <span class="level-badge">LEVEL 1</span>
+            <h2 class="level-title">4つのNG！</h2>
+
+            <div class="accordion-item">
+                <div class="accordion-header">1. 食べかすは絶対に入れないで！</div>
+                <div class="accordion-content">
+                    <p>食べかすを一切、食洗機に入れないでください。</p>
+                    <div class="reason">
+                        <strong>理由：</strong>食洗機の中の水はずっと使い回しです。水を汚さないことが一番大事！
+                    </div>
+                    <div class="warning">徹底：食べかすと油は、絶対に食洗機に持ち込まないで！</div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">2. 油はシンクに流さないで！</div>
+                <div class="accordion-content">
+                    <p>サラダ油などが残っている皿は、シンクに流さずゴミ箱へ（または拭き取る）。</p>
+                    <div class="reason">
+                        <strong>理由：</strong>排水溝（グリストラップ）が詰まって、お店中が臭くなります。
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">3. ボウルを重ねると食中毒の危険が！？</div>
+                <div class="accordion-content">
+                    <p>濡れたままボウルを重ねると、中の水が乾かず菌が繁殖します。</p>
+                    <div class="warning">食中毒の原因になるので、絶対に重ねて放置しないで！</div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">4. 重ねて入れると洗えません！</div>
+                <div class="accordion-content">
+                    <p>食洗機は下と上から水を噴射します。</p>
+                    <p>お皿が重なっていると、水が当たらず汚れがそのまま残ります。</p>
+                    <div class="tip">
+                        <strong>ポイント：</strong>必ず隙間を開けてセットしてください。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="level-section">
+            <span class="level-badge">LEVEL 2</span>
+            <h2 class="level-title">汚れの種類を見極めるのがコツ！</h2>
+
+            <div class="accordion-item">
+                <div class="accordion-header">5. 汚れの種類を見て、洗い方を変えよう</div>
+                <div class="accordion-content">
+                    <p>「落ちにくい汚れ」と「落ちやすい汚れ」を見極めるのがコツ。</p>
+                    <div class="warning">全部同じ洗い方だと、油汚れが残ってクレームになります。</div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">6. 卵汚れは、お湯につけて！</div>
+                <div class="accordion-content">
+                    <p>つくね等の卵汚れは、ぬるま湯につけてからスポンジで擦るとスルッと取れます。</p>
+                    <p>冷水だと固まって取れません。</p>
+                    <div class="warning">卵がついたまま食洗機に入れると、熱で固まって絶対に取れなくなります（最悪）。</div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">7. 焼き鳥の油は、洗剤で落としてから！</div>
+                <div class="accordion-content">
+                    <p>焼き鳥の皿は「鶏油（チーユ）」でギトギトです。</p>
+                    <p>予洗いでお湯＋洗剤を使って、油を落としてから食洗機へ。</p>
+                    <div class="warning">油がついたまま入れると、食洗機の中が油まみれになり、他のお皿も全部汚れます。</div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">8. ドレッシングも油です！</div>
+                <div class="accordion-content">
+                    <p>ドレッシングも油がたっぷり入っています。</p>
+                    <div class="tip">
+                        <strong>対処法：</strong>焼き鳥皿と同じく、お湯＋洗剤で流してから入れてください。
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">9. スカスカも詰めすぎもNG！</div>
+                <div class="accordion-content">
+                    <p>食洗機は1回ごとに電気代・洗剤代がかかります。</p>
+                    <p>お皿5枚だけで回すのはもったいない！</p>
+                    <div class="tip">
+                        <strong>ポイント：</strong>逆に詰めすぎると洗えなくて二度手間です。適量で回しましょう。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="level-section">
+            <span class="level-badge">LEVEL 3</span>
+            <h2 class="level-title">スピードアップのコツ！</h2>
+
+            <div class="accordion-item">
+                <div class="accordion-header">10. 食洗機を止めるな！</div>
+                <div class="accordion-content">
+                    <p>早い人は、食洗機が止まっている時間がゼロです。</p>
+                    <p>回っている間に次のお皿を予洗いする。</p>
+                    <div class="tip">
+                        <strong>最速の方法：</strong>止まった瞬間に次を入れて、すぐ回す。これが最速です。
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">11. これが残ってたらやり直し！</div>
+                <div class="accordion-content">
+                    <p>グラスの口紅、お皿の裏の油、スプーンのくもり。</p>
+                    <p>これらは「洗い直し」確定です。</p>
+                    <div class="tip">
+                        <strong>結論：</strong>最初から丁寧に洗った方が、結局早いです。
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="checklist-section">
+            <h2>チェック（洗い場 合格ライン）</h2>
+            <p class="subtitle">自分でチェックして「全部OK」なら合格。できない項目は先輩に相談。</p>
+            
+            <div class="progress-text">Progress: <span id="progress-percent">0</span>%</div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+
+            <div class="checklist-item">
+                <input type="checkbox" id="c1" onchange="updateProgress()">
+                <label for="c1">全てのお皿を予洗いして、食べかすを食洗機に入れない</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="c2" onchange="updateProgress()">
+                <label for="c2">油をシンクに流さない</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="c3" onchange="updateProgress()">
+                <label for="c3">ボウルを重ねない</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="c4" onchange="updateProgress()">
+                <label for="c4">お皿を重ねて食洗機に入れない</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="c5" onchange="updateProgress()">
+                <label for="c5">汚れの種類（落ちにくい/やすい）を見極める</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="c6" onchange="updateProgress()">
+                <label for="c6">卵汚れはお湯につける</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="c7" onchange="updateProgress()">
+                <label for="c7">焼き鳥の油は洗剤で落とす</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="c8" onchange="updateProgress()">
+                <label for="c8">食洗機を止めずに洗えるのが早い洗い方</label>
+            </div>
+            <div class="checklist-item">
+                <input type="checkbox" id="c9" onchange="updateProgress()">
+                <label for="c9">洗い残し（口紅・油・くもり）がない</label>
+            </div>
+        </div>
+
+        <div class="store-link">
+            <h3>店舗ごとの配置図はこちら</h3>
+            <p>お皿やグラスの収納場所は店舗によって異なります。<br>以下のリンクから各店舗の配置図を確認してください。</p>
+            <a href="#">配置図を確認する</a>
+        </div>
+    </div>
+
+    <script>
+        // アコーディオン機能
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                item.classList.toggle('open');
+            });
+        });
+
+        // プログレスバー更新
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+            const total = checkboxes.length;
+            let checked = 0;
+            
+            checkboxes.forEach(cb => {
+                const item = cb.closest('.checklist-item');
+                if (cb.checked) {
+                    checked++;
+                    item.classList.add('checked');
+                } else {
+                    item.classList.remove('checked');
+                }
+            });
+            
+            const percent = Math.round((checked / total) * 100);
+            document.getElementById('progress-percent').textContent = percent;
+            document.getElementById('progress-fill').style.width = percent + '%';
+        }
+    </script>
+</body>
+</html>
